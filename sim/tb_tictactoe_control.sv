@@ -1,8 +1,7 @@
 `timescale 1ns/1ps
 
 // Exhaustive test of the minimax engine.
-// Runs every reachable, unfinished position from expected.txt (made by
-// gen_expected.py) and checks the returned move and score.
+// Runs every reachable, unfinished position from expected.txt (made by gen_expected.py) and checks the returned move and score.
 
 module tb_tictactoe_control;
     logic clk = 1'b0;
