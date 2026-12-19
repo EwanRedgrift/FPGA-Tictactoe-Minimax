@@ -86,34 +86,6 @@ When the starting position is popped, its best move is the answer.
 
 The stack applies a push, pop or update one clock cycle after the state machine asks for it. Four of the thirteen states (dashed in the diagram) do nothing except wait for that write to land before the stack is read again. [Future work](#future-work) has ideas for removing them.
 
-### Repository layout
-
-```
-src/
-  tictactoe_top.sv        Top level: UART, request handling, watchdog, reset synchronizer
-  tictactoe_control.sv    Minimax search state machine
-  tictactoe_pkg.sv        Stack entry type
-  stack.sv                Explicit search stack
-  board_mask.sv           Occupied squares and legal moves
-  move_extractor.sv       Picks the lowest-numbered remaining move
-  win_check.sv            Checks the eight winning lines
-  game_terminal_check.sv  Win / draw detection
-  uart_rx.sv, uart_tx.sv  UART receiver and transmitter
-constraints/
-  tictactoe.xdc           PYNQ-Z2 pins and 125 MHz clock
-python/
-  tictactoe_serial_interface.py  Terminal game that talks to the FPGA
-sim/
-  tb_tictactoe_control.sv  Exhaustive test of the search
-  tb_tictactoe_top.sv      End-to-end test over UART
-  gen_expected.py          Software minimax that makes expected.txt
-  expected.txt             Expected answer for every reachable position
-docs/
-  *.xml                    Editable draw.io diagrams
-  images/                  The same diagrams as SVG
-build.tcl                  Builds the bitstream and timing reports in Vivado
-```
-
 ## Talking to the FPGA
 
 The Python program keeps track of the game, takes the player's moves, and asks the FPGA for a move whenever it is the AI's turn.
